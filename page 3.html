@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обратная связь</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Iosevka+Charon:ital,wght@0,300;0,
+400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="header__wrapper">
+            <a href="index.html" class="logo-link">
+                <img class="logo" src="media/logo.jpeg" alt="logo">
+            </a>
+
+            <!-- Кнопка -->
+            <button class="burger-btn" id="burgerBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- Меню -->
+            <nav>
+                <ul class="header__wapper__pages" id="navMenu">
+                    <li class="header__wapper__pages-item">
+                        <a href="index.html">Главная</a>
+                    </li>
+                    <li class="header__wapper__pages-item">
+                        <a href="page 2.html">Галерея</a>
+                    </li>
+                    <li class="header__wapper__pages-item active">
+                        <a href="page 3.html">Обратная связь</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="contact">
+        <div class="contact-info">
+            <h2 class="ost">Контакты</h2>
+                <div class="contact-item">
+                    <span class="email">Email: <a href="pavlenkova.katay@gmali.com">pavlenkova.katay@gmali.com</a></span>
+                </div>
+                <div class="contact-item">
+                    <span class="phone">Контактный номер: +7 (960)-186-14-04</span>
+                </div>
+                <div class="contact-item">
+                    <span class="email">Сайт экскурсии: <a href="https://tmatic.travel/ru/view/story/domik-petra-i_Ehlsx7D/ru?center=43.994930,56.325400,16.00">tmatic.travel</a></span>
+                </div>
+                <div class="contact-item">
+                    <span class="email">Соцсети:<a href="https://vk.ru/kate.kkkkk"> Вконтакте</a></span>
+                </div>
+        </div>
+        
+        <section class="obr-svz">
+            <h2 class="ost">Обратная связь</h2>
+            <form action="" method="get">
+                <label class="label">
+                    Ваше имя:
+                    <input class="place" type="text" name="name" placeholder="Иван Иванов">
+                </label>
+                
+                <label class="label">
+                    Электронная почта:
+                    <input class="place" type="email" name="email" placeholder="example@email.com">
+                </label>
+                <label class="label">
+                    Отзыв:
+                    <textarea class="place" name="comment" placeholder="Что вам понравилось?"></textarea>
+                </label>
+                <button type="submit">
+                    Отправить
+                </button>
+            </form>
+        </section>
+
+    </main>
+    <footer>
+        <div class="footer">
+            <h1 class="footer__ph">Курсовая Работа</h1>
+            <p class="footer__ph">Павленкова Екатерина ИСТ-1-2</p>
+        </div>
+    </footer>
+</body>
+</html>

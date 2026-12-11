@@ -1,0 +1,548 @@
+/* общее */
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Iosevka Charon', sans-serif;
+    width: 100%;
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    background-color: rgb(215, 255, 241);
+}
+
+.header {
+    width: 100%;
+    height: 100%;
+    background-color: rgba(86, 216, 216, 0.7);
+    padding: 0;
+    position: relative; 
+    z-index: 1000; 
+}
+
+.header__wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+}
+
+.header__wapper__pages {
+    display: flex;
+    gap: 40px;
+}
+
+.header__wapper__pages-item {
+    font-weight: 700;
+    font-size: 20px;
+    padding: 10px;
+}
+
+.header__wapper__pages-item.active{
+    color: black;
+    border-bottom: 2px solid purple;
+    padding-bottom: 10px;
+}
+
+.header__wapper__pages-item:hover {
+    color: purple;
+}
+
+.logo {
+    height: 70px;
+    border-radius: 60px;
+    margin: 5px 20px;
+}
+
+/* кнопка для меню телефона*/
+.nav-toggle {
+display: none;
+font-size: 28px;
+background: none;
+border: 1px solid #ccc;
+border-radius: 5px;
+padding: 5px 10px;
+cursor: pointer;
+}
+
+.burger-btn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    padding: 5px;
+}
+
+/* Три полоски */
+.burger-btn span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: #4b0082; /* Твой фиолетовый */
+    border-radius: 2px;
+}
+
+/* ===== МОБИЛЬНАЯ ВЕРСИЯ (экраны меньше 768px) ===== */
+@media (max-width: 768px) {
+    
+    /* 1. Показываем бургер */
+    .burger-btn {
+        display: flex; 
+    }
+
+    /* 2. Прячем меню и делаем его выпадающим */
+    .header__wapper__pages {
+        display: none; /* Скрыто по умолчанию */
+        flex-direction: column;
+        position: absolute;
+        top: 80px; /* Высота твоей шапки */
+        left: 0;
+        width: 100%;
+        background-color: rgba(86, 216, 216, 0.7);
+        padding: 20px;
+        margin: 0;
+        position: absolute; /* это для того чтобы меню было выше видео*/
+        top: 80px;
+        z-index: 999;
+    }
+
+    /* 3. Класс, который JS добавит для открытия меню */
+    .header__wapper__pages.open {
+        display: flex;
+    }
+
+    /* Выравниваем пункты меню */
+    .header__wapper__pages-item {
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    .info {
+        display: flex;
+        flex-direction: column; /* Фото сверху, текст снизу */
+        align-items: center;    /* Центрируем всё */
+        gap: 20px;              /* Отступ между фото и текстом */
+    }
+
+    /* 2. Сами фотографии */
+    .info__foto {
+        width: 100%;            /* Картинка занимает всю ширину блока */
+        max-width: 100%;        /* Но не больше ширины экрана */
+        height: auto;           /* Высота меняется пропорционально (не растягивается!) */
+        object-fit: cover;      /* Если картинка квадратная - она красиво обрежется */
+        border-radius: 10px;    /* Красивые скругленные углы */
+        display: block;
+    }
+
+    /* 3. Текст рядом с фото (чтобы не прилипал к краям) */
+    .info__text {
+        width: 100%;
+        padding: 0 10px;        /* Небольшие отступы по бокам */
+        box-sizing: border-box; /* Чтобы padding не увеличивал ширину */
+    }
+}
+
+.section {
+padding: 50px 0;
+}
+
+
+.section-title {
+text-align: center;
+font-size: 28px;
+margin-bottom: 30px;
+color: #2b1fa3;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+}
+
+.footer {
+    height: 100px;
+    width: 100%;
+    background-color: rgb(17, 52, 52);
+    padding: 10px 0 0 0;
+}
+
+.footer__ph{
+    padding-left: 5%;
+    color: azure;
+}
+
+
+/* Главная */
+.zagolovok {
+    margin: 40px;
+    font-size: 40px;
+}
+
+.info {
+    padding: 10px;
+    margin: 0;
+    gap: 30px;
+    display: flex;
+}
+
+.info__foto {
+    max-width: 50%;
+    flex: 1;
+    border-radius: 8px;
+}
+
+.info__text{
+    font-size: 16px;
+}
+
+.info__text1 { 
+    margin: 10px 0;
+}
+
+.hero__container {
+    border-collapse: collapse;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+th {
+    /*border: 1px solid rgba(87, 87, 58, 0.568);*/
+    padding: 12px 16px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 25px;
+}
+
+td {
+    /*border: 1px solid rgba(87, 87, 58, 0.568);*/
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 16px;
+    width: 50%;
+}
+
+.year {
+    padding: 12px 16px;
+    text-align: center;
+    font-size: 20px;
+}
+
+.hero {
+    margin: 50px 0;
+    display: flex;
+    justify-content: center;
+
+}
+
+.hero__table{
+    height: 100%;
+    width: 90%;
+    display: flex;
+    border-collapse: collapse;
+    background-color: rgb(252, 255, 188);
+    border-radius: 15px;
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+.down {
+    color: black;
+    border-bottom: 2px solid rgba(128, 79, 0, 0.385);
+    padding-bottom: 10px;
+}
+
+.right {
+    color: black;
+    border-right: 2px solid rgba(128, 79, 0, 0.385);
+    padding-bottom: 10px;
+}
+
+.button-g {
+    color: grey;
+}
+
+.knopka {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+/* Галерея */
+.media {
+    margin: 10px;
+}
+
+.player {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  align-items: center;
+  box-shadow: 0 8px 30px rgba(0,0,0,.6);
+  justify-content: center;
+}
+
+video {
+  width: 100%;
+  display: block;
+}
+
+.big-play:hover { background: rgba(52,152,219,.8); }
+
+.player.playing .big-play { opacity: 0; pointer-events: none; }
+
+/* Панель управления */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 15px;
+  background: #222;
+}
+
+.btn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background .2s;
+  display: flex
+  ;
+}
+
+.btn:hover { background: rgb(17, 52, 52); }
+
+.time {
+  font-family: monospace;
+  font-size: 13px;
+  min-width: 44px;
+  text-align: center;
+  color: #ccc;
+}
+
+#progress {
+  flex: 1;
+  height: 6px;
+  cursor: pointer;
+  accent-color: #3498db;
+}
+
+#volume {
+  width: 80px;
+  height: 6px;
+  cursor: pointer;
+  accent-color: #3498db;
+}
+
+/* Полный экран */
+.player:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.player:fullscreen video {
+  max-height: calc(100vh - 60px);
+  object-fit: contain;
+}
+
+.audio-player{
+    margin: 0 0 20px 20px;
+}
+
+.slider {
+  position: relative;
+  width: 80%;
+  max-width: 100%;
+  margin: 30px auto;
+  overflow: hidden;          /* обрезаем слайды за пределами */
+  border-radius: 8px;
+}
+
+.slides {
+  display: flex;             /* слайды в ряд */
+  transition: transform 0.4s ease; /* плавный сдвиг */
+}
+
+.slide {
+  flex: 0 0 100%;            /* каждый слайд — на всю ширину */
+}
+
+.slide img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  border: none;
+  font-size: 24px;
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+.prev:hover, .next:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.audio {
+  background-color: rgba(86, 216, 216, 0.527);
+  max-width: 100%; /* Чтобы не растягивалось на весь экран */
+}
+
+.text-audio {
+  margin-bottom: 15px;
+  font-size: 24px;
+}
+
+.audio-player audio {
+  width: 100%;
+  max-width: 450px;
+}
+
+/* ==========================================
+   2. КНОПКИ УПРАВЛЕНИЯ
+   ========================================== */
+
+.audio-controls {
+  display: flex;
+  align-items: center; /* Ровняем кнопки по одной линии */
+  flex-wrap: wrap;     /* Если экран узкий — переносим на новую строку */
+  gap: 15px;           /* Расстояние между кнопками */
+  margin: 0 20px 20px;
+}
+
+.btn {
+  background: none;
+  border: 1px solid #000; /*рамка*/
+  padding: 8px 12px;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-family: inherit;
+}
+
+.btn-stop {
+  border-color: #d9534f;
+  color: #d9534f;
+}
+
+
+
+.audio-caption {
+  font-size: 14px;
+  margin: 20px 20px 5px 20px;
+}
+
+.audio-time {
+  font-family: 'Iosevka Charon', sans-serif;
+  font-size: 16px;
+  margin: 0 20px 20px;
+}
+
+/* Обратная связь */
+
+.contact {
+        font-family: 'Iosevka Charon', sans-serif;
+        margin: 0;
+        padding: 20px;
+}
+
+.contact-info {
+    background: #9bdfef;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.contact-item {
+    margin-bottom: 15px;
+}
+
+.email {
+    color: #000;
+}
+
+.text-2{
+    margin: 30px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 16px;
+}
+
+.text-1 {
+    margin:30px 0 0 30px;
+    font-size: 25px;
+}
+
+.text-audio {
+    margin:30px 0 30px 30px;
+    font-size: 25px;
+}
+
+.ost{
+    margin-bottom: 5px;
+
+}
+
+form {
+    width: 100%;
+
+}
+
+.label {
+    margin-bottom: 0.4rem;
+    display: block;
+    display: flex;
+    flex-direction: column;
+}
+
+.place {
+    font-family: 'Iosevka Charon', sans-serif
+}
+
+button {
+    margin-top: 2rem;
+    background: rgb(17, 52, 52);
+    color: #fff;
+    border: none;
+    padding: 0.6rem;
+    font-family: 'Iosevka Charon', sans-serif;
+}
+
+.obr-svz {
+    background-color: azure;
+    padding: 20px;
+    display: flex;
+    margin: 0 auto;
+    flex-direction: column;
+    border-radius: 5px;
+}
